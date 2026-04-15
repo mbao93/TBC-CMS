@@ -1,0 +1,2921 @@
+openapi: 3.0.1
+info:
+  title: TBC Mgt API Doc
+  version: 1.0.0
+  description: TBC backend Management.
+  license:
+    name: TTCL
+    url: https://ttcl.co.tz
+  contact:
+    name: TTCL - Developers
+    url: https://ttcl.co.tz
+    email: boniphacemkindi@gmail.com
+servers:
+  - url: http://10.25.12.55:5747/tbc/v1
+  - url: http://localhost:5747/tbc/v1
+paths:
+  /addadverts:
+    post:
+      summary: Add an advertisement
+      description: Add a new advertisement to the system.
+      tags:
+        - Advertisements
+      requestBody:
+        description: Advertisement details to be added
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                AdvertTitle:
+                  type: string
+                StartDate:
+                  type: string
+                  format: date-time
+                EndDate:
+                  type: string
+                  format: date-time
+                Advertiser:
+                  type: string
+                DurationInSeconds:
+                  type: integer
+                FilePath:
+                  type: string
+                TargetAudience:
+                  type: string
+                AdvertType:
+                  type: string
+                Priority:
+                  type: integer
+                ClickThroughURL:
+                  type: string
+              required:
+                - AdvertTitle
+                - StartDate
+                - EndDate
+                - Advertiser
+                - DurationInSeconds
+                - FilePath
+                - TargetAudience
+                - AdvertType
+                - Priority
+                - ClickThroughURL
+      responses:
+        '200':
+          description: Successfully added advertisement
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /deleteasdvert:
+    post:
+      summary: Delete an advertisement
+      description: Delete an existing advertisement from the system.
+      tags:
+        - Advertisements
+      requestBody:
+        description: Advertisement details to be deleted
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                AdvertID:
+                  type: integer
+              required:
+                - AdvertID
+      responses:
+        '200':
+          description: Successfully deleted advertisement
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /getalladverts:
+    get:
+      summary: Get all advertisements
+      description: Retrieve a list of all advertisements from the system.
+      tags:
+        - Advertisements
+      responses:
+        '200':
+          description: Successfully retrieved advertisements
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /updateadvert:
+    post:
+      summary: Update an advertisement
+      description: Update an existing advertisement in the system.
+      tags:
+        - Advertisements
+      requestBody:
+        description: Advertisement data to be updated
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Successfully updated advertisement
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /addbaseuri:
+    post:
+      summary: Add a new base URI
+      description: Add a new base URI to the system.
+      tags:
+        - Base URI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Title:
+                  type: string
+                  description: Title of the base URI
+                BaseURI:
+                  type: string
+                  description: The base URI
+                Description:
+                  type: string
+                  description: Description of the base URI
+              required:
+                - Title
+                - BaseURI
+      responses:
+        '200':
+          description: Base URI successfully added
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    description: Array containing information about the operation
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                          description: Information message
+                  Status:
+                    type: integer
+                    description: Status code indicating the result of the operation
+                  Data:
+                    type: array
+                    description: >-
+                      Array containing any additional data related to the
+                      operation
+                  error:
+                    type: boolean
+                    description: Indicates whether an error occurred during the operation
+        '500':
+          description: Internal server error
+  /deleteuri:
+    post:
+      summary: Delete URI
+      description: Delete a URI from the system.
+      tags:
+        - Base URI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                BaseURIID:
+                  type: integer
+              required:
+                - BaseURIID
+      responses:
+        '200':
+          description: URI successfully deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    description: Array containing information about the operation
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                          description: Information message
+                  Status:
+                    type: integer
+                    description: Status code indicating the result of the operation
+                  Data:
+                    type: object
+                    description: >-
+                      Object containing any additional data related to the
+                      operation
+                  error:
+                    type: boolean
+                    description: Indicates whether an error occurred during the operation
+        '500':
+          description: Internal server error
+  /getalluris:
+    get:
+      summary: Retrieve all Uris
+      description: Get a list of all available Uris.
+      responses:
+        '200':
+          description: A list of Uris
+          Uris:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Uris'
+      tags:
+        - Base URI
+  /updateuri:
+    post:
+      summary: Update URI
+      description: Update a URI in the database.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                BaseURIID:
+                  type: integer
+                Title:
+                  type: string
+                BaseURI:
+                  type: string
+                Description:
+                  type: string
+      tags:
+        - Base URI
+      responses:
+        '200':
+          description: Successfully updated URI.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                      properties: // Define properties returned in the response Data here
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+  /addcategory:
+    post:
+      summary: Add a new category.
+      description: |
+        Add a new category to the database.
+      tags:
+        - Category
+      requestBody:
+        required: true
+        description: JSON object containing role details.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/addcategory'
+      responses:
+        '200':
+          description: Successful response with category.
+        '500':
+          description: Internal server error.
+  /deletecategory:
+    post:
+      summary: Delete a category.
+      description: Delete a category from the database.
+      tags:
+        - Category
+      requestBody:
+        required: true
+        description: JSON object containing category details.
+        content:
+          application/json:
+            example:
+              CategoryID: 1
+      responses:
+        '201':
+          description: Successful deletion of the category.
+          content:
+            application/json:
+              example:
+                CategoryID: 1
+        '500':
+          description: Internal server error.
+  /getallcategory:
+    get:
+      summary: Get all categories.
+      description: Retrieve a list of all categories.
+      tags:
+        - Category
+      responses:
+        '200':
+          description: Successful retrieval of categories.
+          content:
+            application/json:
+              example:
+                - CategoryID: 1
+                  CategoryName: Category 1
+                  Description: Description 1
+                - CategoryID: 2
+                  CategoryName: Category 2
+                  Description: Description 2
+        '500':
+          description: Internal server error.
+  /updatecategory:
+    post:
+      summary: Update a category by ID
+      tags:
+        - Category
+      requestBody:
+        description: Category data to update
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                CategoryID:
+                  type: integer
+                  description: The ID of the category to update
+                CategoryName:
+                  type: string
+                  description: The new name for the category
+                Description:
+                  type: string
+                  description: The new description for the category
+              example:
+                CategoryID: 1
+                CategoryName: Updated Category
+                Description: This is an updated category description.
+      responses:
+        '200':
+          description: Successful update
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: A success message
+                example:
+                  message: Category updated successfully
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: An error message
+                example:
+                  error: An error occurred while updating the category
+  /addcontent:
+    post:
+      summary: Add content
+      description: Add new content to the system.
+      tags:
+        - Content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ProductID:
+                  type: integer
+                CategoryID:
+                  type: integer
+                Title:
+                  type: string
+                Description:
+                  type: string
+                StreamName:
+                  type: string
+                FontCoverUriID:
+                  type: integer
+                BackCoverPath:
+                  type: string
+                Poster:
+                  type: string
+                ContentBody:
+                  type: string
+                PostingLocation:
+                  type: string
+                StatusID:
+                  type: integer
+                StartDate:
+                  type: string
+                  format: date-time
+                EndDate:
+                  type: string
+                  format: date-time
+                Author:
+                  type: string
+                TagID:
+                  type: string
+                IsTrashed:
+                  type: boolean
+                Views:
+                  type: integer
+                IsTrending:
+                  type: boolean
+                TrailerUrl:
+                  type: string
+                IsPublish:
+                  type: boolean
+                UriID:
+                  type: integer
+                FontCoverRef:
+                  type: string
+              required:
+                - ProductID
+                - Title
+      responses:
+        '200':
+          description: Content successfully added
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    description: Array containing information about the operation
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                          description: Information message
+                  Status:
+                    type: integer
+                    description: Status code indicating the result of the operation
+                  Data:
+                    type: object
+                    description: >-
+                      Object containing any additional data related to the
+                      operation
+                  error:
+                    type: boolean
+                    description: Indicates whether an error occurred during the operation
+        '500':
+          description: Internal server error
+  /deletecontent:
+    post:
+      summary: Delete content.
+      description: Delete content from the database.
+      tags:
+        - Content
+      requestBody:
+        required: true
+        description: JSON object containing content details.
+        content:
+          application/json:
+            example:
+              ContentID: 1
+      responses:
+        '201':
+          description: Successful deletion of the content.
+          content:
+            application/json:
+              example:
+                ContentID: 1
+        '500':
+          description: Internal server error.
+  /getallcontent:
+    get:
+      summary: Retrieve all contents
+      description: Get a list of all available contents.
+      responses:
+        '200':
+          description: A list of contents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Content'
+      tags:
+        - Content
+  /removecontentpackage:
+    post:
+      summary: Remove content from a package
+      description: Remove content associated with a package.
+      tags:
+        - Content
+      requestBody:
+        description: Content removal details
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PackageID:
+                  type: integer
+                ContentID:
+                  type: integer
+              required:
+                - PackageID
+                - ContentID
+      responses:
+        '201':
+          description: Content successfully removed from the package
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /updatecontent:
+    post:
+      summary: Update content
+      description: Update existing content in the system.
+      tags:
+        - Content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ContentID:
+                  type: integer
+                ProductID:
+                  type: integer
+                CategoryID:
+                  type: integer
+                Title:
+                  type: string
+                Description:
+                  type: string
+                StreamName:
+                  type: string
+                FontCoverUriID:
+                  type: integer
+                BackCoverPath:
+                  type: string
+                Poster:
+                  type: string
+                ContentBody:
+                  type: string
+                PostingLocation:
+                  type: string
+                StatusID:
+                  type: integer
+                StartDate:
+                  type: string
+                  format: date-time
+                EndDate:
+                  type: string
+                  format: date-time
+                Author:
+                  type: string
+                TagID:
+                  type: string
+                IsTrashed:
+                  type: boolean
+                Views:
+                  type: integer
+                IsTrending:
+                  type: boolean
+                TrailerUrl:
+                  type: string
+                IsPublish:
+                  type: boolean
+                UriID:
+                  type: integer
+                FontCoverRef:
+                  type: string
+              required:
+                - ContentID
+                - Title
+      responses:
+        '201':
+          description: Content successfully updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    description: Array containing information about the operation
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                          description: Information message
+                  Status:
+                    type: integer
+                    description: Status code indicating the result of the operation
+                  Data:
+                    type: array
+                    description: >-
+                      Array containing any additional data related to the
+                      operation
+                  error:
+                    type: boolean
+                    description: Indicates whether an error occurred during the operation
+        '500':
+          description: Internal server error
+  /getallcustomers:
+    get:
+      summary: Get all customers
+      description: Retrieve a list of all customers from the system.
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items: {}
+                  error:
+                    type: boolean
+      tags:
+        - Customers
+  /getcustomerdetails:
+    post:
+      summary: Get customer details
+      description: Retrieve details for a specific customer.
+      tags:
+        - Customers
+      requestBody:
+        description: Customer data for retrieval
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Successfully retrieved customer details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /getnoofregisteredcustomerbydate:
+    post:
+      summary: Get number of registered customers by date range
+      description: >-
+        Retrieve the number of registered customers within a specified date
+        range.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                StartDate:
+                  type: string
+                  format: date-time
+                  description: Start date of the date range
+                EndDate:
+                  type: string
+                  format: date-time
+                  description: End date of the date range
+              required:
+                - StartDate
+                - EndDate
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items: {}
+                  error:
+                    type: boolean
+      tags:
+        - Customers
+  /updatecustomerdetails:
+    post:
+      summary: Update customer details
+      description: Update details for a specific customer.
+      tags:
+        - Customers
+      requestBody:
+        description: Customer data to be updated
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Successfully updated customer details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /adddepartment:
+    post:
+      summary: Add a new department.
+      description: Add a new department to the database.
+      tags:
+        - Department
+      requestBody:
+        required: true
+        description: JSON object containing department details.
+        content:
+          application/json:
+            example:
+              DepartmentName: Sample Department
+              Description: This is a sample department.
+      responses:
+        '201':
+          description: Successful addition of the department.
+          content:
+            application/json:
+              example:
+                DepartmentID: 1
+                DepartmentName: Sample Department
+                Description: This is a sample department.
+        '500':
+          description: Internal server error.
+  /deletedepartment:
+    post:
+      summary: Delete department.
+      description: Delete a department from the database.
+      tags:
+        - Department
+      requestBody:
+        required: true
+        description: JSON object containing department details.
+        content:
+          application/json:
+            example:
+              DepartmentID: 1
+      responses:
+        '201':
+          description: Successful deletion of the department.
+          content:
+            application/json:
+              example:
+                DepartmentID: 1
+        '500':
+          description: Internal server error.
+  /addnotification:
+    post:
+      summary: Add a new notification
+      description: Add a new notification to the system.
+      tags:
+        - Notifications
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PackageID:
+                  type: integer
+                  description: ID of the associated package
+                NotificationTitle:
+                  type: string
+                  description: Title of the notification
+                NotificationBody:
+                  type: string
+                  description: Body/content of the notification
+                ScheduledTime:
+                  type: string
+                  format: date-time
+                  description: Scheduled time for the notification
+                IsActive:
+                  type: boolean
+                  description: Flag indicating whether the notification is active
+              required:
+                - PackageID
+                - NotificationTitle
+                - NotificationBody
+                - ScheduledTime
+                - IsActive
+      responses:
+        '200':
+          description: Notification successfully added
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    description: Array containing information about the operation
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                          description: Information message
+                  Status:
+                    type: integer
+                    description: Status code indicating the result of the operation
+                  Data:
+                    type: array
+                    description: >-
+                      Array containing any additional data related to the
+                      operation
+                  error:
+                    type: boolean
+                    description: Indicates whether an error occurred during the operation
+        '500':
+          description: Internal server error
+  /deletenotification:
+    post:
+      summary: Delete a notification
+      description: Delete a notification based on the provided NotificationID.
+      tags:
+        - Notifications
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                NotificationID:
+                  type: integer
+                  description: ID of the notification to be deleted
+              required:
+                - NotificationID
+      responses:
+        '200':
+          description: Notification successfully deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    description: Array containing information about the operation
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                          description: Information message
+                  Status:
+                    type: integer
+                    description: Status code indicating the result of the operation
+                  Data:
+                    type: array
+                    description: >-
+                      Array containing any additional data related to the
+                      operation
+                  error:
+                    type: boolean
+                    description: Indicates whether an error occurred during the operation
+        '500':
+          description: Internal server error
+  /getallnotifications:
+    get:
+      summary: Get all notifications
+      description: Retrieve all notifications from the database.
+      tags:
+        - Notifications
+      responses:
+        '200':
+          description: Notifications successfully retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    description: Array containing information about the operation
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                          description: Information message
+                  Status:
+                    type: integer
+                    description: Status code indicating the result of the operation
+                  Data:
+                    type: array
+                    description: Array containing the retrieved notifications
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+                    description: Indicates whether an error occurred during the operation
+        '500':
+          description: Internal server error
+  /updatenotification:
+    post:
+      summary: Update a notification
+      description: Update a notification based on the provided NotificationID.
+      tags:
+        - Notifications
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                NotificationID:
+                  type: integer
+                  description: ID of the notification to be updated
+                PackageID:
+                  type: integer
+                  description: ID of the associated package
+                NotificationTitle:
+                  type: string
+                  description: Title of the notification
+                NotificationBody:
+                  type: string
+                  description: Body/content of the notification
+                ScheduledTime:
+                  type: string
+                  format: date-time
+                  description: Scheduled time for the notification
+                IsActive:
+                  type: boolean
+                  description: Flag indicating whether the notification is active
+              required:
+                - NotificationID
+      responses:
+        '200':
+          description: Notification successfully updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    description: Array containing information about the operation
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                          description: Information message
+                  Status:
+                    type: integer
+                    description: Status code indicating the result of the operation
+                  Data:
+                    type: array
+                    description: >-
+                      Array containing any additional data related to the
+                      operation
+                  error:
+                    type: boolean
+                    description: Indicates whether an error occurred during the operation
+        '500':
+          description: Internal server error
+  /addpackage:
+    post:
+      summary: Add a new package
+      description: Add a new package to the system.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PackageName:
+                  type: string
+                  description: The name of the package.
+                PackagePrice:
+                  type: number
+                  format: float
+                  description: The price of the package.
+                DurationInDays:
+                  type: integer
+                  description: The duration of the package in days.
+              required:
+                - PackageName
+                - PackagePrice
+                - DurationInDays
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items: {}
+                  error:
+                    type: boolean
+      tags:
+        - Packages
+  /assigncontentpackage:
+    post:
+      summary: Assign content to a package
+      description: Assign content to a package in the system.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PackageID:
+                  type: integer
+                  description: The ID of the package to which content will be assigned.
+                ContentID:
+                  type: integer
+                  description: The ID of the content to be assigned to the package.
+              required:
+                - PackageID
+                - ContentID
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items: {}
+                  error:
+                    type: boolean
+      tags:
+        - Packages
+  /deletepackage:
+    post:
+      summary: Delete a package
+      description: Delete a package from the system.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PackageID:
+                  type: integer
+                  description: The ID of the package to be deleted.
+              required:
+                - PackageID
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items: {}
+                  error:
+                    type: boolean
+      tags:
+        - Packages
+  /getallpackages:
+    get:
+      summary: Get all packages
+      description: Retrieve a list of all packages from the system.
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items: {}
+                  error:
+                    type: boolean
+      tags:
+        - Packages
+  /getpackagebycontent:
+    post:
+      summary: Get package by content ID
+      description: Retrieve package information associated with a specific content ID.
+      tags:
+        - Packages
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ContentID:
+                  type: integer
+              required:
+                - ContentID
+      responses:
+        '200':
+          description: Package information retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    description: Array containing information about the operation
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                          description: Information message
+                  Status:
+                    type: integer
+                    description: Status code indicating the result of the operation
+                  Data:
+                    type: object
+                    description: Object containing package information
+                  error:
+                    type: boolean
+                    description: Indicates whether an error occurred during the operation
+        '500':
+          description: Internal server error
+  /getpackagecontents:
+    post:
+      summary: Get contents of a package
+      description: Retrieve contents associated with a package.
+      tags:
+        - Content
+      requestBody:
+        description: Package details for content retrieval
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PackageID:
+                  type: integer
+              required:
+                - PackageID
+      responses:
+        '200':
+          description: Contents successfully retrieved for the package
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /updatepackage:
+    post:
+      summary: Update package information
+      description: Update details of a package in the system.
+      tags:
+        - Packages
+      requestBody:
+        description: Package details to be updated
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PackageID:
+                  type: number
+                PackageName:
+                  type: string
+                PackagePrice:
+                  type: number
+                DurationInDays:
+                  type: integer
+              required:
+                - PackageID
+                - PackageName
+                - PackagePrice
+                - DurationInDays
+      responses:
+        '200':
+          description: Successfully updated package
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /getpaymentsbydate:
+    post:
+      summary: Get payments by date range
+      description: Retrieve payments within a specified date range.
+      tags:
+        - Payments
+      requestBody:
+        description: Date range for payment retrieval
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                StartDate:
+                  type: string
+                  format: date-time
+                EndDate:
+                  type: string
+                  format: date-time
+              required:
+                - StartDate
+                - EndDate
+      responses:
+        '200':
+          description: Successfully retrieved payments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /getsubscriptionsbydate:
+    post:
+      summary: Get subscriptions by date range
+      description: Retrieve subscriptions within a specified date range.
+      tags:
+        - Subscriptions
+      requestBody:
+        description: Date range for subscription retrieval
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                StartDate:
+                  type: string
+                  format: date-time
+                EndDate:
+                  type: string
+                  format: date-time
+              required:
+                - StartDate
+                - EndDate
+      responses:
+        '200':
+          description: Successfully retrieved subscriptions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /searchpayments:
+    post:
+      summary: Search payments
+      description: Search payments based on various parameters.
+      tags:
+        - Payments
+      requestBody:
+        description: Payment search criteria
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Successfully retrieved payment search results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /addproduct:
+    post:
+      summary: Add a new product.
+      description: Add a new product to the database.
+      tags:
+        - Product
+      requestBody:
+        required: true
+        description: JSON object containing product details.
+        content:
+          application/json:
+            example:
+              ProducttName: Sample Product
+              ProducttType: Type A
+              Description: This is a sample product.
+      responses:
+        '201':
+          description: Successful addition of the product.
+          content:
+            application/json:
+              example:
+                ProductID: 1
+                ProducttName: Sample Product
+                ProducttType: Type A
+                Description: This is a sample product.
+        '500':
+          description: Internal server error.
+  /deleteproduct:
+    post:
+      summary: Delete product.
+      description: Delete a product from the database.
+      tags:
+        - Product
+      requestBody:
+        required: true
+        description: JSON object containing product details.
+        content:
+          application/json:
+            example:
+              ProductID: 1
+      responses:
+        '201':
+          description: Successful deletion of the product.
+          content:
+            application/json:
+              example:
+                ProductID: 1
+        '500':
+          description: Internal server error.
+  /getallproducts:
+    get:
+      summary: Get all products.
+      description: Retrieve a list of all products.
+      tags:
+        - Product
+      responses:
+        '200':
+          description: Successful retrieval of products.
+          content:
+            application/json:
+              example:
+                - ProductID: 1
+                  ProductName: Product 1
+                  ProductType: Type 1
+                  Description: Description 1
+                - ProductID: 2
+                  ProductName: Product 2
+                  ProductType: Type 2
+                  Description: Description 2
+        '500':
+          description: Internal server error.
+  /updateproduct:
+    post:
+      summary: Update product information
+      description: Update details of a product in the system.
+      tags:
+        - Product
+      requestBody:
+        description: Product details to be updated
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ProductID:
+                  type: integer
+                ProductName:
+                  type: string
+                ProductType:
+                  type: string
+                Description:
+                  type: string
+              required:
+                - ProductID
+                - ProductName
+                - ProductType
+      responses:
+        '200':
+          description: Successfully updated product
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /getsalesperpackage:
+    post:
+      summary: Get sales per package by date
+      description: Retrieve sales data per package within a specified date range.
+      tags:
+        - Sales
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                StartDate:
+                  type: string
+                  format: date-time
+                EndDate:
+                  type: string
+                  format: date-time
+              required:
+                - StartDate
+                - EndDate
+      responses:
+        '200':
+          description: Successful retrieval of sales data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /gettotalsales:
+    post:
+      summary: Get total sales by date range
+      description: Retrieve the total sales within a specified date range.
+      tags:
+        - Sales
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                StartDate:
+                  type: string
+                  format: date-time
+                EndDate:
+                  type: string
+                  format: date-time
+              required:
+                - StartDate
+                - EndDate
+      responses:
+        '200':
+          description: Successful retrieval of total sales data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /getallstatus:
+    get:
+      summary: Get all statuses
+      description: Retrieve information about all statuses.
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: null
+                error:
+                  type: boolean
+      tags:
+        - Status
+  /getsubscriptionscountbydatetime:
+    post:
+      summary: Get subscription count by datetime range
+      description: Retrieve the subscription count within a specified date range.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                StartDate:
+                  type: string
+                  format: date-time
+                  description: Start date of the date range
+                EndDate:
+                  type: string
+                  format: date-time
+                  description: End date of the date range
+              required:
+                - StartDate
+                - EndDate
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items: {}
+                  error:
+                    type: boolean
+      tags:
+        - Subscriptions
+  /addtag:
+    post:
+      summary: Add a new tag.
+      description: Add a new tag to the database.
+      tags:
+        - Tags
+      requestBody:
+        required: true
+        description: JSON object containing tag details.
+        content:
+          application/json:
+            example:
+              TagName: Tags
+              Frequency: 5
+              Description: This is a sample tag.
+      responses:
+        '201':
+          description: Successful addition of the tag.
+          content:
+            application/json:
+              example:
+                TagID: 1
+                TagName: Tags
+                Frequency: 5
+                Description: This is a sample tag.
+        '500':
+          description: Internal server error.
+  /deletetag:
+    post:
+      summary: Delete tag.
+      description: Delete a tag from the database.
+      tags:
+        - Tags
+      requestBody:
+        required: true
+        description: JSON object containing tag details.
+        content:
+          application/json:
+            example:
+              TagID: 1
+      responses:
+        '201':
+          description: Successful deletion of the tag.
+          content:
+            application/json:
+              example:
+                TagID: 1
+        '500':
+          description: Internal server error.
+  /getalltags:
+    get:
+      summary: Get all tags.
+      description: Retrieve a list of all tags.
+      tags:
+        - Tags
+      responses:
+        '200':
+          description: Successful retrieval of tags.
+          content:
+            application/json:
+              example:
+                - TagID: 1
+                  TagName: Tag 1
+                  Frequency: 10
+                  Description: Description 1
+                - TagID: 2
+                  TagName: Tag 2
+                  Frequency: 5
+                  Description: Description 2
+        '500':
+          description: Internal server error.
+  /updatetag:
+    post:
+      summary: Update a tag by ID
+      tags:
+        - Tags
+      parameters:
+        - in: body
+          name: tag
+          description: The tag object to update.
+          required: true
+          schema:
+            $ref: '#/definitions/TagUpdate'
+      responses:
+        '200':
+          description: Tag updated successfully.
+        '500':
+          description: Failed to update tag.
+  /adduser:
+    post:
+      summary: Register a new user.
+      description: Register a new user in the system.
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '201':
+          description: Successfully registered a new user.
+        '409':
+          description: User already exists. Please log in.
+        '500':
+          description: Internal server error.
+      examples:
+        success:
+          value:
+            FirstName: John
+            LastName: Doe
+            Password: hashedPassword
+            Email: john.doe@example.com
+            ProfilePhoto: https://example.com/profile.jpg
+            Phone: '+1234567890'
+            DepartmentID: 1
+            officeLocation: New York
+            StatusID: 1
+        error:
+          value:
+            message: User already exists. Please log in.
+        internalServerError:
+          value:
+            message: Internal server error.
+  /getallusers:
+    get:
+      summary: Get all users
+      description: Retrieve information about all users.
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items: {}
+                  error:
+                    type: boolean
+      tags:
+        - User
+  /login:
+    post:
+      summary: User login
+      description: Authenticate a user and generate a JWT token for authorization.
+      tags:
+        - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserName:
+                  type: string
+                Password:
+                  type: string
+              required:
+                - UserName
+                - Password
+      responses:
+        '200':
+          description: Successful login
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  UserName:
+                    type: string
+                  Password:
+                    type: string
+                  token:
+                    type: string
+                required:
+                  - id
+                  - UserName
+                  - Password
+                  - token
+        '400':
+          description: Invalid credentials or missing input
+        '500':
+          description: Internal server error
+  /getallgrouproles:
+    get:
+      summary: Get all group roles.
+      description: |
+        Get a list of all group roles.
+      tags:
+        - Group
+      responses:
+        '200':
+          description: Successful response with group roles.
+        '500':
+          description: Internal server error.
+  /addrole:
+    post:
+      summary: Add a new role.
+      description: |
+        Add a new role to the database.
+      tags:
+        - Roles
+      requestBody:
+        required: true
+        description: JSON object containing role details.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Role'
+      responses:
+        '200':
+          description: Successful response with role.
+        '500':
+          description: Internal server error.
+  /assignrole:
+    post:
+      summary: Assign a new role to a user.
+      description: |
+        Assign a new role to a user in the system.
+      tags:
+        - Roles
+      requestBody:
+        required: true
+        description: JSON object containing role assignment details.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleAssignment'
+      responses:
+        '200':
+          description: Successfully assigned a new role to the user.
+        '500':
+          description: Internal server error.
+  /deleteRole:
+    post:
+      summary: Delete a role.
+      description: |
+        Delete a role from the database.
+      tags:
+        - Roles
+      requestBody:
+        required: true
+        description: JSON object containing role deletion details.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleDeletion'
+      responses:
+        '200':
+          description: Successful delete a role from the database.
+        '500':
+          description: Internal server error.
+  /getallgroups:
+    get:
+      summary: Get all groups.
+      description: |
+        Get a list of all groups in the database.
+      tags:
+        - Group
+      responses:
+        '200':
+          description: Successful response with all groups.
+        '500':
+          description: Internal server error.
+  /deleteusergroup:
+    post:
+      summary: Delete a user group.
+      description: |
+        Delete a user group from the database.
+      tags:
+        - Group
+      requestBody:
+        required: true
+        description: JSON object containing user group deletion details.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserGroupDeletion'
+      responses:
+        '200':
+          description: Successful delete of the user group.
+        '500':
+          description: Internal server error.
+  /addusergroup:
+    post:
+      summary: Add a user group.
+      description: |
+        Add a new user group to the database.
+      tags:
+        - Group
+      requestBody:
+        required: true
+        description: JSON object containing user group details.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/addusergroup'
+      responses:
+        '200':
+          description: Successful addition of the user group.
+        '500':
+          description: Internal server error.
+  /assignusertogroup:
+    post:
+      summary: Assign a user to a group.
+      description: |
+        Assign a user to a group in the system.
+      tags:
+        - User
+      requestBody:
+        required: true
+        description: JSON object containing user assignment details.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/assignusertogroup'
+      responses:
+        '200':
+          description: Successfully assigned a user to the group.
+        '500':
+          description: Internal server error.
+  /getusername:
+    post:
+      summary: Get user by username.
+      description: |
+        Get user by using their username, e.g., "john.yahya".
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Username:
+                  type: string
+      responses:
+        '200':
+          description: Successfully retrieved user by username.
+        '500':
+          description: Internal server error.
+  /orders:
+    post:
+      summary: Get user orders by ID.
+      description: |
+        Get user orders using their ID, e.g., "12345".
+      tags:
+        - Order
+      responses:
+        '200':
+          description: Successfully retrieved user orders.
+        '500':
+          description: Internal server error.
+  /adduserstatus:
+    post:
+      summary: Add a new user status
+      description: Add a new user status with the provided information.
+      tags:
+        - User Status
+      requestBody:
+        description: User status details to be added
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                StatusName:
+                  type: string
+                Description:
+                  type: string
+              required:
+                - StatusName
+                - Description
+      responses:
+        '200':
+          description: Successfully added a new user status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /deleteuserstatus:
+    post:
+      summary: Delete user status
+      description: Delete an existing user status based on the provided StatusID.
+      tags:
+        - User Status
+      requestBody:
+        description: User status details to be deleted
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                StatusID:
+                  type: integer
+              required:
+                - StatusID
+      responses:
+        '200':
+          description: Successfully deleted user status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /getalluserstatus:
+    get:
+      summary: Get all user statuses
+      description: Retrieve a list of all user statuses.
+      tags:
+        - User Status
+      responses:
+        '200':
+          description: Successful retrieval of user statuses
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /updateuserstatus:
+    post:
+      summary: Update user status
+      description: Update an existing user status with the provided information.
+      tags:
+        - User Status
+      requestBody:
+        description: User status details to be updated
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                StatusID:
+                  type: integer
+                StatusName:
+                  type: string
+                Description:
+                  type: string
+              required:
+                - StatusID
+                - StatusName
+                - Description
+      responses:
+        '200':
+          description: Successfully updated user status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /getnoofviewsbydatetime:
+    post:
+      summary: Get the number of views by datetime range
+      description: Retrieve the number of views within a specified date range.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                StartDate:
+                  type: string
+                  format: date-time
+                  description: Start date of the date range
+                EndDate:
+                  type: string
+                  format: date-time
+                  description: End date of the date range
+              required:
+                - StartDate
+                - EndDate
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items: {}
+                  error:
+                    type: boolean
+      tags:
+        - Views
+  /getmostviewedcontents:
+    post:
+      summary: Get the most viewed contents
+      description: Retrieve the most viewed contents within a specified date range.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                StartDate:
+                  type: string
+                  format: date-time
+                  description: Start date of the date range
+                EndDate:
+                  type: string
+                  format: date-time
+                  description: End date of the date range
+                TopN:
+                  type: integer
+                  description: Number of top contents to retrieve
+              required:
+                - StartDate
+                - EndDate
+                - TopN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items: {}
+                  error:
+                    type: boolean
+      tags:
+        - Views
+  /getviewspercontent:
+    post:
+      summary: Get number of views per content by date
+      description: Retrieve the number of views per content within a specified date range.
+      tags:
+        - Views
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                StartDate:
+                  type: string
+                  format: date-time
+                EndDate:
+                  type: string
+                  format: date-time
+              required:
+                - StartDate
+                - EndDate
+      responses:
+        '200':
+          description: Successful retrieval of views per content data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+  /updatecontentviews:
+    post:
+      summary: Update content views
+      description: Update the number of views for a specific content.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ContentID:
+                  type: integer
+                  description: ID of the content to update views
+                Views:
+                  type: integer
+                  description: Number of views to update for the content
+              required:
+                - ContentID
+                - Views
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        info:
+                          type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items:
+                      type: object
+                  error:
+                    type: boolean
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+                  Status:
+                    type: integer
+                  Data:
+                    type: array
+                    items: {}
+                  error:
+                    type: boolean
+      tags:
+        - Views
+definitions:
+  TagUpdate:
+    type: object
+    properties:
+      TagID:
+        type: integer
+        description: The ID of the tag to update.
+      TagName:
+        type: string
+        description: The updated tag name.
+      Frequency:
+        type: string
+        description: The updated tag frequency.
+      Description:
+        type: string
+        description: The updated tag description.
+components:
+  schemas:
+    addcategory:
+      type: object
+      properties:
+        CategoryName:
+          type: string
+          description: The new name of the Category.
+        Description:
+          type: string
+          description: Description of the category.
+      required:
+        - GroupName
+        - Description
+    User:
+      type: object
+      properties:
+        FirstName:
+          type: string
+          description: The first name of the user.
+          example: John
+        LastName:
+          type: string
+          description: The last name of the user.
+          example: Doe
+        Password:
+          type: string
+          description: The user's password.
+          example: hashedPassword
+        Email:
+          type: string
+          description: The email address of the user.
+          example: john.doe@example.com
+        ProfilePhoto:
+          type: string
+          description: The URL of the user's profile photo.
+          example: https://example.com/profile.jpg
+        Phone:
+          type: string
+          description: The user's phone number.
+          example: '+1234567890'
+        DepartmentID:
+          type: integer
+          description: The ID of the user's department.
+          example: 1
+        officeLocation:
+          type: string
+          description: The office location of the user.
+          example: New York
+        StatusID:
+          type: integer
+          description: The status ID of the user.
+          example: 1
+        UserGroupId:
+          type: integer
+          description: The user group ID.
+          example: 2
+          readOnly: true
+        username:
+          type: string
+          readOnly: true
+          description: The username of the user.
+        email:
+          type: string
+          readOnly: true
+          description: The email address of the user.
+      required:
+        - username
+        - email
+    RoleAssignment:
+      type: object
+      properties:
+        userId:
+          type: integer
+          description: The ID of the user.
+        roleId:
+          type: integer
+          description: The ID of the role to assign.
+      required:
+        - userId
+        - roleId
+    Role:
+      type: object
+      properties:
+        roleName:
+          type: string
+          description: The name of the role.
+      required:
+        - roleName
+    RoleDeletion:
+      type: object
+      properties:
+        roleId:
+          type: integer
+          description: The ID of the role to delete.
+      required:
+        - roleId
+    UserGroupDeletion:
+      type: object
+      properties:
+        groupId:
+          type: integer
+          description: The ID of the user group to delete.
+      required:
+        - groupId
+    UserGroup:
+      type: object
+      properties:
+        groupName:
+          type: string
+          description: The name of the user group.
+      required:
+        - groupName
+    UserAssignment:
+      type: object
+      properties:
+        userId:
+          type: integer
+          description: The ID of the user.
+        groupId:
+          type: integer
+          description: The ID of the user group.
+      required:
+        - userId
+        - groupId
+  responses:
+    UnauthorizedError:
+      description: Access token is missing or invalid.
+    ForbiddenError:
+      description: User does not have permission.
+    NotFoundError:
+      description: Resource not found.
+    InternalServerError:
+      description: Internal server error.
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+tags: []
